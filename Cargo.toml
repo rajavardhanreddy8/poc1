@@ -1,0 +1,28 @@
+[package]
+name = "pdf_table_extractor"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <email@example.com>"]
+license = "MIT"
+description = "High-fidelity PDF to Excel table extraction using geometric layout analysis"
+
+
+[dependencies]
+
+# Excel writer — no C deps, pure Rust
+rust_xlsxwriter = "0.75"
+
+# CLI arg parsing
+clap = { version = "4", features = ["derive"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# String helpers
+regex = "1"
+roxmltree = "0.19"

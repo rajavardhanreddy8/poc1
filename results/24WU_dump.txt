@@ -1,0 +1,80 @@
+
+--- Table 1 ---
+2.1 Dataset Overview                                      Unnamed: 1
+            Property                                          Detail
+              Source  UCI ML Repository— Cleveland Clinic Foundation
+             Records                            228 (after cleaning)
+            Features                  13 input attributes + 1 target
+              Target Heart disease severity (0=None, 1–4=Increasing)
+                Task          Multi-class Classification (5 classes)
+      Missing Values              Rows with '?' removed via dropna()
+--- Table 2 ---
+2.2 Feature Descriptions  Unnamed: 1                 Unnamed: 2                         Unnamed: 3
+                 Feature        Type                Description                 Clinical Relevance
+                     age     Numeric       Patient age in years   Older age = higher coronary risk
+                     sex Categorical           1=Male, 0=Female Males at statistically higher risk
+                      cp Categorical      Chest pain type (1–4)  Strong predictor of heart disease
+                trestbps     Numeric     Resting blood pressure         High BP stresses the heart
+                     NaN         NaN                     (mmHg)                                NaN
+                    chol     Numeric  Serum cholesterol (mg/dl)  High cholesterol = plaque buildup
+                     fbs Categorical        Fasting blood sugar                 Diabetes indicator
+                     NaN         NaN                  >120mg/dl                                NaN
+                 restecg Categorical  Resting ECG results (0–2)        Electrical cardiac activity
+                 thalach     Numeric         Maximum heart rate    Key physiological stress marker
+                     NaN         NaN                   achieved                                NaN
+                   exang Categorical    Exercise-induced angina        Symptom of coronary disease
+                     NaN         NaN                      (1/0)                                NaN
+                 oldpeak     Numeric ST depression (exercise vs        Myocardial ischaemia marker
+                     NaN         NaN                      rest)                                NaN
+                   slope Categorical        Slope of ST segment            Cardiac stress response
+                      ca Categorical       No. of major vessels         Direct coronary assessment
+                     NaN         NaN                   coloured                                NaN
+                    thal Categorical   Thalassemia type (3/6/7)      Blood disorder linked to risk
+--- Table 3 ---
+         Criterion Logistic Reg. Decision Tree  Random Forest          SVM
+     Test Accuracy        69.57%        60.87%         69.57%       65.22%
+           ROC-AUC        0.8683        0.6889         0.8454       0.8446
+       CV Accuracy        0.6668        0.6318         0.6804       0.6492
+CV Stability (Std)        ±0.083        ±0.077         ±0.098       ±0.077
+  Interpretability          High          High         Medium          Low
+  Overfitting Risk           Low        Medium            Low          Low
+    Training Speed          Fast          Fast       Moderate     Moderate
+          Best For    Baseline + Visualisation Ensemble power Max accuracy
+               NaN       explain           NaN            NaN          NaN
+--- Table 4 ---
+9.2 Error Cost in Clinical Context                                        Unnamed: 1 Unnamed: 2
+                        Error Type                              Clinical Consequence       Risk
+            False Negative (missed Patient discharged without treatment— potentially   CRITICAL
+                          disease)                                             fatal        NaN
+           False Positive (healthy   Unnecessary follow-up testing— anxiety and cost   Moderate
+                          flagged)                                               NaN        NaN
+            True Positive (disease       Timely treatment initiated— desired outcome   Positive
+                         detected)                                               NaN        NaN
+            True Negative (healthy      No unnecessary intervention— desired outcome   Positive
+                          cleared)                                               NaN        NaN
+--- Table 5 ---
+                          10.2 Improvement Roadmap                               Unnamed: 1                              Unnamed: 2
+                                          Priority                              Improvement                         Expected Impact
+                                       1— Critical     Address class imbalance via SMOTE or     Improve sensitivity for Classes 1–4
+                                               NaN                  class_weight='balanced'                                     NaN
+2— High Binarise target (0=healthy, 1=any disease)                                      NaN     Simplify problem, boost accuracy to
+                                               NaN                                      NaN                                   ~80%+
+                                           3— High        Expand dataset beyond 228 records      More reliable generalisable models
+                                         4— Medium               Explore XGBoost / LightGBM  Often superior on tabular medical data
+                                         5— Medium  Probability calibration (Platt scaling)     Enable use of probabilities as risk
+                                               NaN                                      NaN                                  scores
+                                        6— Ongoing    Retrain quarterly on new patient data            Prevent temporal model drift
+                       11.3 Ethical Considerations                                      NaN                                     NaN
+                                             Issue                              Description                              Mitigation
+                                  Algorithmic Bias      Model trained on Cleveland data may Validate on diverse datasets; audit for
+                                               NaN     not generalise across ethnicities or                 demographic disparities
+                                               NaN                              geographies                                     NaN
+                                          Informed Patients must know their data is used in        Clear consent processes and data
+                                           Consent                 ML-based support systems                     governance policies
+                                    Accountability    When the model errors, responsibility     Human-in-the-loop design; clinician
+                                               NaN     between clinician and system must be                 retains final authority
+                                               NaN                                  defined                                     NaN
+                                      Data Privacy     Patient health records are sensitive       Anonymisation, encryption, strict
+                                               NaN                 (GDPR / HIPAA protected)                         access controls
+                                      Transparency      Clinicians deserve explanations for       Use SHAP / LIME for feature-level
+                                               NaN                              predictions                 prediction explanations

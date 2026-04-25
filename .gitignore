@@ -1,0 +1,8 @@
+/target
+/poppler
+/results/*.xlsx
+/samples/*.xml
+/samples/*.html
+/samples/*.jpg
+**/*.rs.bk
+.DS_Store
